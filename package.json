@@ -1,22 +1,46 @@
 {
-  "name": "my-nuxt-layer",
+  "name": "@mangofanfanw/layer-steam-web-api",
+  "version": "0.1.0",
+  "files": [
+    "nuxt.config.ts",
+    "app.config.ts",
+    "app",
+    "server",
+    "shared"
+  ],
   "type": "module",
-  "version": "0.0.1",
   "main": "./nuxt.config.ts",
   "scripts": {
-    "dev": "nuxi dev .playground",
+    "dev": "nuxi dev .playground --no-tui",
     "dev:prepare": "nuxt prepare .playground",
     "build": "nuxt build .playground",
     "generate": "nuxt generate .playground",
     "preview": "nuxt preview .playground",
-    "lint": "eslint ."
+    "lint": "oxlint .",
+    "fmt": "oxfmt ."
+  },
+  "dependencies": {
+    "temporal-polyfill": "^1.0.9",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.17.0",
+    "@comark/plugin-shiki": "^0.10.0",
+    "@comark/vue": "^0.10.0",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/devtools": "4.3.0",
+    "@shikijs/langs": "^4.8.2",
+    "@shikijs/themes": "^4.6.1",
     "@types/node": "^24.19.1",
-    "eslint": "^10.12.0",
-    "nuxt": "^4.7.1",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.43"
+    "comark": "^0.10.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "shiki": "^4.6.1",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@nuxt/ui": "^4.13.0",
+    "nuxt": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.40"
   }
 }

@@ -1,14 +1,14 @@
 export default defineAppConfig({
-  myLayer: {
-    name: 'Hello from Nuxt layer'
-  }
-})
+  steamWebApi: {
+    cacheMaxAge: 24 * 60 * 60,
+  },
+});
 
-declare module '@nuxt/schema' {
+declare module "@nuxt/schema" {
   interface AppConfigInput {
-    myLayer?: {
-      /** Project name */
-      name?: string
-    }
+    steamWebApi: {
+      // Cache endpoint max age
+      cacheMaxAge: number;
+    };
   }
 }
