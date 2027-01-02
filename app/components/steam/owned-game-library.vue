@@ -1,39 +1,25 @@
 <script setup lang="ts">
-/**
- * steam-owned-game-library
- *
- * Display your steam library with grid layout. Each game is displayed through a <steam-owned-game-card> component.
- *
- * Each <steam-owned-game-card> component works through an useFetch call. See that component to learn more.
- *
- * @component
- */
 import "temporal-polyfill/global";
-import type { SteamLanguage } from "#layers/steam-web-api/shared/schemas/steam-api/language.ts";
-
-type GamesItem = SteamGameData | number;
-interface Props {
-  features?: number[];
-  language?: SteamLanguage;
-  showAppid?: boolean;
-  games?: GamesItem[];
-}
+import type {
+  SteamOwnedGameLibraryGame,
+  SteamOwnedGameLibraryProps,
+} from "../../types/steam/owned-game-library";
 
 const {
   features: _features = [],
   language = "english",
   showAppid = false,
   games = [],
-} = defineProps<Props>();
+} = defineProps<SteamOwnedGameLibraryProps>();
 
-const features = ref<GamesItem[]>([]);
-const items = ref<GamesItem[]>([]);
+const features = ref<SteamOwnedGameLibraryGame[]>([]);
+const items = ref<SteamOwnedGameLibraryGame[]>([]);
 
 watch(
   () => games,
   (newGames) => {
-    const result_features: GamesItem[] = [];
-    const result_items: GamesItem[] = [];
+    const result_features: SteamOwnedGameLibraryGame[] = [];
+    const result_items: SteamOwnedGameLibraryGame[] = [];
 
     newGames.map((game) => {
       if (_features.includes(typeof game === "number" ? game : game.appid)) {

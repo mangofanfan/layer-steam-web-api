@@ -21,3 +21,7 @@ dist
 
 # JetBrains/WebStorm
 .idea/
+
+# auto-generate file
+web-types.json
+app/types/steam/component-meta.generated.ts

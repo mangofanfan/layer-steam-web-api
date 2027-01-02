@@ -17,6 +17,11 @@ const items = [
     to: "/components",
     icon: "lucide:component",
   },
+  {
+    label: "Changelog",
+    to: "/changelog",
+    icon: "lucide:clock-4",
+  },
 ] satisfies NavigationMenuItem[];
 </script>
 

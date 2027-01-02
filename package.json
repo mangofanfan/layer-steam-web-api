@@ -6,7 +6,8 @@
     "app.config.ts",
     "app",
     "server",
-    "shared"
+    "shared",
+    "web-types.json"
   ],
   "type": "module",
   "main": "./nuxt.config.ts",
@@ -14,8 +15,10 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "nuxi dev .playground --no-tui",
-    "dev:prepare": "nuxt prepare .playground",
+    "dev": "node scripts/generate-component-meta.mjs && nuxi dev .playground --no-tui",
+    "gen:meta": "node scripts/generate-component-meta.mjs",
+    "dev:prepare": "node scripts/generate-component-meta.mjs && nuxt prepare .playground",
+    "prepack": "node scripts/generate-component-meta.mjs",
     "build": "nuxt build .playground",
     "generate": "nuxt generate .playground",
     "preview": "nuxt preview .playground",
@@ -45,5 +48,7 @@
     "nuxt": "^4.7.0",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.40"
-  }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "web-types": "./web-types.json"
 }

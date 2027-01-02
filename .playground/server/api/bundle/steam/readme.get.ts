@@ -13,7 +13,7 @@ import githubLight from "@shikijs/themes/github-light";
 import githubDark from "@shikijs/themes/github-dark";
 
 const querySchema = z.object({
-  path: z.enum(["index.md", "endpoints.md", "components.md"]),
+  path: z.enum(["index.md", "endpoints.md", "components.md", "changelog.md"]),
 });
 
 export default defineEventHandler(async (event) => {

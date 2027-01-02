@@ -1,30 +1,7 @@
 <script setup lang="ts">
-/**
- * steam-owned-game-card
- *
- * Display a card for a game which the user owned, including game details and user's playtime stats.
- *
- * Notice: This is an async component, since the game details need a request from this component self.
- * This component uses useFetch and has its loading status during the request.
- *
- * Backend endpoint: GET /api/steam/app-details
- * Real endpoint: GET https://store.steampowered.com/api/appdetails
- *
- * @component
- */
 import "temporal-polyfill/global";
-import type { SteamLanguage } from "#layers/steam-web-api/shared/schemas/steam-api/language.ts";
 import type { FunctionalComponent } from "vue";
-
-interface Props {
-  game?: SteamGameData | number | string;
-  language?: SteamLanguage;
-  dlc?: number[];
-  mode?: "scroll" | "grid";
-  showAppid?: boolean;
-  showDlc?: boolean;
-  showScreenshot?: boolean;
-}
+import type { SteamOwnedGameCardProps } from "../../types/steam/owned-game-card";
 
 const {
   language = "english",
@@ -34,7 +11,7 @@ const {
   showDlc = false,
   showScreenshot = false,
   game,
-} = defineProps<Props>();
+} = defineProps<SteamOwnedGameCardProps>();
 const appid = computed(() => {
   if (game) {
     if (typeof game === "string" || typeof game === "number") {
